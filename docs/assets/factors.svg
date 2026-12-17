@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 336">
+  <title>Подбор корней</title>
+  <defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+    <rect width="21" height="21" fill="#fffffa"/><path d="M21 0H0V21" fill="none" stroke="#c1d5eb" stroke-width="1.25"/>
+  </pattern></defs>
+  <rect x="1" y="1" width="558" height="334" fill="url(#grid)" stroke="#d3dae2"/>
+  <path d="M51 0V335" stroke="#eb9c91" stroke-width="1.6"/>
+  <path d="M92 289Q249 282 421 286" stroke="#ffc253" stroke-width="12" stroke-linecap="round" fill="none" opacity=".8"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#1d499c">
+    <text x="84" y="83">2 + 3 = 5</text>
+    <text x="84" y="148">2 · 3 = 6</text>
+    <text x="84" y="213">(x − 2)(x − 3) = 0</text>
+    <text x="84" y="278">x₁ = 2,    x₂ = 3</text>
+  </g>
+  <path d="m457 264q12 4 20 19 13-27 40-48" stroke="#218159" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none"/>
+</svg>

@@ -1,1 +1,84 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Сайт о моём хобби — алгебре"><title>Что я изучаю — Моё хобби</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><div class="wrap"><a class="brand" href="index.html">Моё <span>хобби</span></a><nav aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="topics.html" class="active" aria-current="page">Что я изучаю</a><a href="video-rutube.html">Галерея и видео</a></nav></div></header><main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Мой подход</div><h1>Разбираю пример по шагам</h1><p class="lead">Обычно я записываю условие в тетрадь и решаю по действиям. Так меньше шансов потерять знак или число.</p></div><img src="assets/equations.svg" alt="Квадратное уравнение и найденные корни"></div></section><section class="section soft"><div class="wrap"><div class="section-head"><h2>Пример с квадратным уравнением</h2><p>Решим x² − 5x + 6 = 0.</p></div><div class="steps"><article class="step"><div class="num">01</div><h3>Находим коэффициенты</h3><p>a = 1, b = −5, c = 6.</p></article><article class="step"><div class="num">02</div><h3>Считаем дискриминант</h3><p>D = b² − 4ac = 25 − 24 = 1.</p></article><article class="step"><div class="num">03</div><h3>Находим корни</h3><p>x = (5 ± 1) / 2. Получаются 2 и 3. Оба подходят при проверке.</p></article></div></div></section><section class="section"><div class="wrap split"><div><div class="eyebrow">Ещё одна тема</div><h2>Квадратичная функция</h2><p>Её график называется параболой. На рисунке показано, как формула связана с формой графика.</p><p>Мне удобно изучать функцию одновременно по формуле, таблице значений и рисунку.</p><a class="button secondary" href="video-rutube.html">Открыть галерею</a></div><img src="assets/parabola.svg" alt="Нарисованная парабола на координатной плоскости"></div></section></main><footer><div class="wrap"><span>Учебный сайт «Моё хобби»</span><span>Алгебра, 9 класс</span></div></footer></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="Как решить x² − 5x + 6 = 0 двумя способами и проверить полученные корни.">
+  <title>Разбор примера — Моё хобби · 9 класс</title>
+  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="notebook.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="assets/book.svg" width="46" height="41" alt="">
+        Моя тетрадь
+      </a>
+      <span class="grade">9 класс</span>
+      <nav aria-label="Разделы сайта">
+        <a href="index.html">Главная</a>
+        <a href="topics.html" aria-current="page">Разбор примера</a>
+        <a href="video-rutube.html"><span class="play" aria-hidden="true"></span>Видео RUTUBE</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="grid-paper">
+      <div class="wrap notebook">
+        <h1>Одно уравнение, два способа</h1>
+        <p class="equation" aria-label="Икс в квадрате минус пять икс плюс шесть равно нулю">x² − 5x + 6 = 0</p>
+        <section class="walkthrough" aria-label="Решение по шагам">
+          <div class="methods" hidden>
+            <button type="button" aria-controls="mental">Подбор</button>
+            <button type="button" aria-controls="formula">По формуле</button>
+            <button type="button" aria-controls="check">Проверка</button>
+          </div>
+          <div aria-live="polite">
+            <article id="mental" class="step">
+              <div>
+                <h2>Как я подбираю корни</h2>
+                <p>Ищу два числа, которые в&nbsp;сумме дают <strong>5</strong>, а&nbsp;при умножении — <strong>6</strong>. Пара 1 и&nbsp;6 не&nbsp;подходит, ведь 1&nbsp;+&nbsp;6&nbsp;=&nbsp;7. А&nbsp;вот 2 и&nbsp;3 подходят.</p>
+                <p>Поэтому левую часть можно записать как <span class="math">(x − 2)(x − 3)</span>. Произведение равно нулю, когда хотя бы один множитель равен нулю.</p>
+                <p class="answer">Значит, x = 2 или x = 3.</p>
+              </div>
+              <img src="assets/factors.svg" alt="Два плюс три равно пяти. Два умножить на три равно шести. Получаются множители (x − 2) и (x − 3)." width="560" height="336">
+            </article>
+            <article id="formula" class="step">
+              <div>
+                <h2>Через дискриминант</h2>
+                <p>Если числа сразу не&nbsp;видны, я пользуюсь формулой. Для уравнения <span class="math">ax² + bx + c = 0</span> здесь <span class="math">a = 1, b = −5, c = 6</span>.</p>
+                <p>Считаю дискриминант <span class="math">D = b² − 4ac</span>. Получается 1. Он положительный, поэтому есть два разных корня.</p>
+                <p>Подставляю числа в&nbsp;формулу <span class="math">x = (−b ± √D) / (2a)</span>. Со&nbsp;знаком минус получается 2, со&nbsp;знаком плюс — 3.</p>
+              </div>
+              <img src="assets/discriminant.svg" alt="D = (−5)² − 4 · 1 · 6 = 1. Первый корень (5 − 1) / 2 = 2. Второй корень (5 + 1) / 2 = 3." width="560" height="336">
+            </article>
+            <article id="check" class="step">
+              <div>
+                <h2>Проверяю подстановкой</h2>
+                <p>По очереди подставляю 2 и&nbsp;3 вместо <i>x</i> в&nbsp;исходное уравнение. Если слева каждый раз получится ноль, оба корня найдены верно.</p>
+                <p>При <span class="math">x = 2</span> выходит <span class="math">4 − 10 + 6 = 0</span>.<br>При <span class="math">x = 3</span> выходит <span class="math">9 − 15 + 6 = 0</span>.</p>
+                <p class="answer">Оба числа подходят!</p>
+              </div>
+              <img src="assets/verification.svg" alt="После подстановки каждого из двух корней левая часть равна нулю." width="560" height="336">
+            </article>
+          </div>
+          <div class="pager" hidden>
+            <button type="button" class="prev" aria-label="Предыдущий лист"><svg class="arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h19m-7-7 7 7-7 7"/></svg></button>
+            <span class="counter"></span>
+            <button type="button" class="forward" aria-label="Следующий лист"><svg class="arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h19m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <div class="wrap crosslinks"><a href="index.html#warmup-title">Решить самому</a><a href="video-rutube.html" class="button">Видео RUTUBE <svg class="arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h19m-7-7 7 7-7 7"/></svg></a></div>
+  </main>
+  <footer>
+    <div class="wrap foot"><span>Моё хобби — алгебра</span><span>9 класс</span></div>
+  </footer>
+</body>
+</html>
