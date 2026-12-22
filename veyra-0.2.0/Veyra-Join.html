@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veyra · Сборка установщика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 0%,#3e2d55,transparent 58%),#101014;color:#f8f6ff;font:16px/1.58 system-ui,sans-serif}
+main{width:min(610px,92vw);background:#191920e8;border:1px solid #fff2;border-radius:26px;padding:clamp(20px,5vw,44px)}
+b{color:#cab5ff;font-size:19px} h1{font-size:clamp(24px,6vw,35px);line-height:1.13;letter-spacing:-.03em}
+p{color:#ccc8d8}label,a{display:inline-block;border-radius:14px;padding:13px 22px;background:#c9b3ff;color:#211430;text-decoration:none;cursor:pointer;font-weight:650}label:hover,a:hover{background:#e2d6ff}input{width:1px;height:1px;opacity:0}label:focus-within{outline:2px solid white}
+small{display:block;color:#9e9baa;overflow-wrap:anywhere;margin-top:24px}output{display:block;margin:18px 0}[hidden]{display:none}
+</style>
+<main><b>Veyra / 0.2.0</b><h1>Собрать установщик для Windows</h1>
+<p>Скачайте все 4 ZIP-файла. Распаковывать их не нужно. Нажмите кнопку и выделите все части сразу. Порядок любой.</p>
+<label>Выбрать части<input type=file multiple accept=".zip"></label>
+<output aria-live="polite"></output><a hidden download="Veyra-Setup-0.2.0.exe">Сохранить Veyra-Setup-0.2.0.exe</a>
+<small>Проверка проходит на вашем компьютере, без отправки файлов в сеть.<br>SHA-256 · 006dbe4cb17e591e0188212b50d16d0110db600b1227906a5a466ebd80f4cc15</small></main>
+<script>
+const input=document.querySelector('input'), note=document.querySelector('output'), button=document.querySelector('a')
+input.onchange=async()=>{
+ if(button.href)URL.revokeObjectURL(button.href)
+ button.hidden=true
+ input.disabled=true
+ try{
+  if(input.files.length!==4)throw Error('Выберите все части. Нужно 4.')
+  note.textContent='Собираю файлы…'
+  const parts=[]
+  for(const file of input.files){
+   const meta=new DataView(await file.slice(0,30).arrayBuffer())
+   if(meta.byteLength!==30||meta.getUint32(0,true)!==0x04034b50||meta.getUint16(8,true)!==0)throw Error('Нужны исходные ZIP-файлы.')
+   const n=meta.getUint16(26,true),offset=30+n+meta.getUint16(28,true),bytes=meta.getUint32(18,true)
+   const name=await file.slice(30,30+n).text()
+   const id=Number(name.match(/^Veyra-0\.2\.0\.(\d+)$/)?.[1])
+   if(!id||id>4||parts[id-1]||offset+bytes>file.size||bytes>30000000)throw Error('Проверьте номера частей и отсутствие повторов.')
+   parts[id-1]=file.slice(offset,offset+bytes)
+  }
+  const exe=new Blob(parts,{type:'application/octet-stream'})
+  note.textContent='Проверяю SHA-256…'
+  if(!crypto.subtle)throw Error('Откройте скачанную страницу в Chrome или Edge.')
+  const sha=await crypto.subtle.digest('SHA-256',await exe.arrayBuffer())
+  const hex=[...new Uint8Array(sha)].map(v=>v.toString(16).padStart(2,'0')).join('')
+  if(hex!=='006dbe4cb17e591e0188212b50d16d0110db600b1227906a5a466ebd80f4cc15')throw Error('Сумма не совпала. Скачайте повреждённую часть заново.')
+  button.href=URL.createObjectURL(exe)
+  button.hidden=false
+  note.textContent='Готово. Целостность проверена. Сохраните и запустите EXE.'
+ }catch(e){note.textContent=e.message}
+ finally{input.disabled=false;input.value=''}
+}
+</script></html>
